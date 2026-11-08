@@ -6,3 +6,7 @@
 /Manifest.toml
 /docs/Manifest.toml
 /docs/build/
+agent.md
+*.geo_unrolled
+test2.prob
+

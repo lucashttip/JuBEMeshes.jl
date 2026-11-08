@@ -77,34 +77,12 @@ function create_points_curves_surfs(points, lines, curves, surfaces)
     return ps, ls, cs, ss
 end
 
-function create_lines(points, lines)
-    ps = []
-    ls = []
-    np = size(points, 1)
-    nl = size(lines, 1)
-    for i in 1:np
-        push!(ps, gmsh.model.geo.addPoint(points[i, 1], points[i, 2], points[i, 3]))
+function with_gmsh(f::Function, model_name::String="model")
+    gmsh.initialize()
+    try
+        gmsh.model.add(model_name)
+        return f()
+    finally
+        gmsh.finalize()
     end
-
-    for i in 1:nl
-        push!(ls, gmsh.model.geo.addLine(lines[i, 1], lines[i, 2]))
-    end
-
-    return ps, ls
-end
-
-function create_points(points, lines)
-    ps = []
-    ls = []
-    np = size(points, 1)
-    nl = size(lines, 1)
-    for i in 1:np
-        push!(ps, gmsh.model.geo.addPoint(points[i, 1], points[i, 2], points[i, 3]))
-    end
-
-    for i in 1:nl
-        push!(ls, gmsh.model.geo.addLine(lines[i, 1], lines[i, 2]))
-    end
-
-    return ps, ls
 end
